@@ -1,1 +1,1 @@
-export default function NotFound() { return <main className="terminal-window"><div className="terminal-body"><h1>404 — path not found</h1><p>This page is not in the portfolio.</p><a href="/">Return to portfolio →</a></div></main>; }
+export default function NotFound() { return <main className="shell not-found"><p className="kicker">A small detour</p><h1>404 — path not found</h1><p>This page is not in the portfolio.</p><a className="button" href="/">Return to portfolio →</a></main>; }
