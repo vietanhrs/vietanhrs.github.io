@@ -20,19 +20,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - run: npm ci
-
-      # For a user site repo (vietanhrs.github.io), base should be "/"
-      - run: npm run build -- --base=/
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '_site' \
+            --exclude 'README.md' \
+            --exclude '.gitignore' \
+            ./ _site/
+          test -s _site/index.html
+          test -s _site/css/styles.css
+          test -s _site/js/nav.js
+          test -s _site/assets/portrait.jpg
+          test -s _site/assets/fonts/be-vietnam-pro-latin-300-normal.woff2
+          test -s "_site/Tran_Viet_Anh_CV___Fullstack_Software_Engineer.pdf"
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
 
   deploy:
     needs: build
