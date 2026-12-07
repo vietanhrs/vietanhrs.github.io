@@ -1,50 +1,339 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Trần Việt Anh — Front-end engineer</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Viet Anh Tran — Software engineer</title>
     <meta
       name="description"
-      content="Front-end engineering, system design and product delivery. Experience and achievements of Trần Việt Anh, software engineer in Hanoi."
+      content="Viet Anh Tran is a software engineer in Hanoi. Portfolio of work at WorldQuant and Teko Solution, research at UET, and projects including Red River Rift."
     />
     <link rel="canonical" href="https://vietanhrs.github.io/" />
-    <link rel="icon" href="/favicon.ico" />
+    <meta name="author" content="Viet Anh Tran" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://vietanhrs.github.io/" />
-    <meta property="og:title" content="Trần Việt Anh — Front-end engineer" />
+    <meta property="og:title" content="Viet Anh Tran — Software engineer" />
     <meta
       property="og:description"
-      content="Front-end engineering, system design and product delivery. Experience and achievements."
+      content="Software engineer in Hanoi. Experience, projects, and contact for Viet Anh Tran."
     />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Trần Việt Anh — Front-end engineer" />
+    <meta name="twitter:title" content="Viet Anh Tran — Software engineer" />
     <meta
       name="twitter:description"
-      content="Front-end engineering, system design and product delivery."
+      content="Software engineer in Hanoi. Experience, projects, and contact for Viet Anh Tran."
     />
-    <link rel="preload" href="/fonts/source-code-pro-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#282828" />
-    <meta name="author" content="anh.tv" />
-  </head>
-
-  <body>
-    <div id="root"></div>
-    <script>
-      (function () {
-        try {
-          const redirect = sessionStorage.getItem("spa-redirect");
-          if (!redirect) return;
-          sessionStorage.removeItem("spa-redirect");
-          const target = new URL(redirect, window.location.origin);
-          if (target.origin !== window.location.origin || target.pathname === "/404.html") return;
-          window.history.replaceState(null, "", `${target.pathname}${target.search}${target.hash}`);
-        } catch {
-          // Storage or an invalid saved URL must never prevent the home page loading.
-        }
-      })();
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/be-vietnam-pro-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/portrait.jpg" as="image" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Viet Anh Tran",
+        "alternateName": "Trần Việt Anh",
+        "jobTitle": "Software Engineer",
+        "url": "https://vietanhrs.github.io/",
+        "image": "https://vietanhrs.github.io/assets/portrait.jpg",
+        "email": "mailto:vietanhtran.uet@gmail.com",
+        "telephone": "+84-988-582-914",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hanoi",
+          "addressCountry": "VN"
+        },
+        "worksFor": { "@type": "Organization", "name": "WorldQuant" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Engineering and Technology, Vietnam National University, Hanoi"
+        },
+        "sameAs": [
+          "https://github.com/vietanhrs",
+          "https://www.linkedin.com/in/tva2710",
+          "https://x.com/tr_vietanh",
+          "https://codeforces.com/profile/anhtv2710",
+          "https://leetcode.com/u/vietanhtranuet/"
+        ]
+      }
     </script>
-    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-bar">
+        <a class="wordmark" href="#intro">Viet Anh</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Open menu</span>
+          <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="site-nav" class="nav" aria-label="Sections">
+          <a href="#intro">Introduction</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="intro" id="intro" aria-labelledby="person-name">
+        <div class="container">
+          <p class="eyebrow">Introduction</p>
+          <p class="kicker">Software engineer in Hanoi, Vietnam.</p>
+        </div>
+        <div class="nameplate">
+          <div class="nameplate-inner">
+            <h1 id="person-name"><span class="name">Viet Anh Tran</span>, <span class="role">Software Engineer</span></h1>
+          </div>
+        </div>
+        <div class="drawer">
+          <div class="container bio-grid">
+            <figure class="portrait">
+              <img src="/assets/portrait.jpg" width="460" height="460" alt="Viet Anh Tran standing on rocks in a shallow river, wearing a backpack, with forested hills behind him." />
+            </figure>
+            <div>
+              <blockquote class="quote"><p>Curiosity is the key.</p></blockquote>
+              <p class="quote-attr">Viet Anh Tran, Software Engineer at WorldQuant</p>
+              <div class="bio">
+                <p>Viet Anh Tran (<span lang="vi">Trần Việt Anh</span>) is a software engineer in Hanoi. Since September 2026 he has worked at WorldQuant on the Graph Monitor Engineering team, across front-end and back-end systems. He studied information technology at the University of Engineering and Technology, Vietnam National University, from 2018 to 2022.</p>
+                <p>From November 2022 to June 2026 he was a software engineer at Teko Solution, with primary ownership on the front end of Danogo, Nio App, BTC Grow, and internal tools. He is co-founder of Wins Residence. Earlier work includes DeFi data research, DApp development at TVM Digital, and research and teaching in blockchain, machine learning, and robotics at UET.</p>
+              </div>
+              <div class="related">
+                <p class="related-label">Related</p>
+                <ul class="related-list">
+                  <li><a href="/Tran_Viet_Anh_CV___Fullstack_Software_Engineer.pdf">Résumé (PDF)<span class="pointer" aria-hidden="true"></span></a></li>
+                  <li><a rel="me" href="https://github.com/vietanhrs">GitHub<span class="pointer" aria-hidden="true"></span></a></li>
+                  <li><a rel="me" href="https://www.linkedin.com/in/tva2710">LinkedIn<span class="pointer" aria-hidden="true"></span></a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-title" id="experience-title">Experience</h2>
+            <p class="section-kicker">Roles, research, and study.</p>
+          </div>
+          <div class="band-list">
+            <article class="band">
+              <div class="band-id">
+                <p class="when">September 2026 – Present</p>
+                <h3>WorldQuant</h3>
+                <p class="title">Software Engineer</p>
+              </div>
+              <div class="band-copy">
+                <p>Software engineer at WorldQuant LLC, on the Graph Monitor Engineering team. The résumé describes the scope as about 60 percent front-end and 40 percent back-end. The work covers an operations platform for data pipelines and alert-driven, human-in-the-loop operational runbooks, plus service integration in Python and FastAPI. He took ownership of the application after a project handover.</p>
+                <p><a href="https://www.worldquant.com/">WorldQuant</a></p>
+                <p class="todo"><strong>TODO:</strong> Confirm the public job title. The résumé says Software Engineer. LinkedIn and the GitHub profile README say Frontend Engineer.</p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">November 2025 – Present</p>
+                <h3>Wins Residence</h3>
+                <p class="title">Co-founder</p>
+              </div>
+              <div class="band-copy">
+                <p>Co-founder. The public GitHub profile describes the work as venture building, operations, digital presence, and business development.</p>
+                <p><a href="https://www.winsresidence.com/">winsresidence.com</a></p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">November 2022 – June 2026</p>
+                <h3>Teko Solution</h3>
+                <p class="title">Software Engineer</p>
+              </div>
+              <div class="band-copy">
+                <p>Software engineer with primary ownership on the front end, and regular work on backend and API integration, across Danogo, Nio App, BTC Grow, and internal engineering platforms. The work included micro-frontend integration with Tempi and REST APIs for product flows such as lending, borrowing, leverage, wallets, and transactions. The résumé says a real-time alerting path for Danogo cut incident detection from about five minutes to about one second. He mentored interns and engineers, reviewed code, and often served as the engineering person in charge for medium- and high-complexity product epics.</p>
+                <p><a href="https://nioapp.io/">Nio App</a> · <a href="http://tempi.vn">Tempi</a></p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">April 2022 – April 2026</p>
+                <h3>Faculty of Finance and Banking, UEB – VNU</h3>
+                <p class="title">Data mining and analysis in DeFi</p>
+              </div>
+              <div class="band-copy">
+                <p>Part-time and seasonal research. Built collection and processing workflows for DeFi governance, lending, market, and blockchain data using Python, REST APIs, SQL, and asynchronous processing.</p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">October 2021 – October 2022</p>
+                <h3>TVM Digital</h3>
+                <p class="title">DApp Developer</p>
+              </div>
+              <div class="band-copy">
+                <p>Developed full-stack functionality for OODLZ, including transactional workflows that coordinate interface state, APIs, and external systems.</p>
+                <p><a href="https://www.oodlz.io/">OODLZ</a></p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">September 2021 – June 2022</p>
+                <h3>Blockchain Research and Application Laboratory, UET</h3>
+                <p class="title">Blockchain Researcher</p>
+              </div>
+              <div class="band-copy">
+                <p>Built experimental distributed applications and full-stack prototypes for supply-chain traceability and anti-counterfeiting.</p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">2019 – June 2022</p>
+                <h3>University of Engineering and Technology</h3>
+                <p class="title">Machine learning / computer vision researcher and teaching assistant</p>
+              </div>
+              <div class="band-copy">
+                <p>Research in robotics, computer vision, autonomous navigation, and machine learning, plus teaching support for Robotics (INT 3409). The GitHub profile also names ROS and ROS 2 in this period.</p>
+                <p class="todo"><strong>TODO:</strong> Confirm the end dates. The résumé groups this work as 2019–June 2022. LinkedIn lists Robot Operating System teaching assistance as January 2021–November 2022 and the research role as January 2019–November 2022.</p>
+              </div>
+            </article>
+            <article class="band">
+              <div class="band-id">
+                <p class="when">2018 – 2022</p>
+                <h3>University of Engineering and Technology, VNU Hanoi</h3>
+                <p class="title">Information Technology</p>
+              </div>
+              <div class="band-copy">
+                <p>Bachelor’s study in Information Technology — Computer Networks and Data Communication. LinkedIn lists the degree as a Bachelor of Engineering in Computer Systems Networking and Telecommunications.</p>
+              </div>
+            </article>
+          </div>
+          <div class="section-intro recognition-intro">
+            <h3 class="section-title" id="recognition-title">Recognition</h3>
+            <p class="section-kicker">Certificates and prizes named on the résumé.</p>
+          </div>
+          <ul class="plain-list">
+            <li>TOEIC 980/990, December 2025.</li>
+            <li>Second prize, VMO Hackathon DApp Creator 2021.</li>
+            <li><a href="https://coursera.org/verify/specialization/9EP3RFKY8QEZ">Coursera Blockchain Specialization</a>.</li>
+            <li><a href="https://coursera.org/verify/specialization/KBWPAFP973NV">Coursera Deep Learning Specialization</a>.</li>
+            <li>Teko Certified Cybersecurity Associate.</li>
+            <li>Teko Certified DeFi Master.</li>
+            <li>Second prize, Youth IT Competition 2017 — Creative Software, Cau Giay District.</li>
+            <li>Third prize, Youth IT Competition 2017 — Creative Software, Hanoi.</li>
+            <li>First prize, IT Competition for Gifted Students 2015 — Cau Giay District.</li>
+            <li>Third prize, IT Competition for Gifted Students 2015 — Hanoi.</li>
+            <li>Third prize, Hanoi Youth IT Competitive Programming. The résumé does not give a year.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-title" id="projects-title">Projects</h2>
+            <p class="section-kicker">Selected repositories, plus one private game.</p>
+          </div>
+          <div class="band-list">
+            <article class="band">
+              <div class="band-id">
+                <p class="meta">Godot 4.7 · CrawlingCode</p>
+                <h3>Red River Rift</h3>
+              </div>
+              <div class="band-copy">
+                <p>A Godot 4.7 2D top-down dungeon crawler about time and dimension travel, set in Vietnam. Built with the CrawlingCode organization.</p>
+                <p class="todo"><strong>TODO:</strong> Add a public demo link when one exists. The source repository is private and is not linked here.</p>
+              </div>
+            </article>
+            <a class="band" href="https://github.com/vietanhrs/balatro-portrait">
+              <div class="band-id"><p class="meta">Godot 4.7.2</p><h3>Velvet Circuit</h3></div>
+              <div class="band-copy">
+                <p>An original offline portrait poker roguelike. The repository describes it as independent work and not affiliated with other games.</p>
+                <span class="pointer" aria-hidden="true"></span>
+              </div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/ogmios.rs">
+              <div class="band-id"><p class="meta">Rust</p><h3>ogmios.rs</h3></div>
+              <div class="band-copy"><p>A Rust client for Cardano Ogmios.</p><span class="pointer" aria-hidden="true"></span></div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/N1-IDE">
+              <div class="band-id"><p class="meta">C#</p><h3>N1 IDE</h3></div>
+              <div class="band-copy">
+                <p>A programming-language IDE with customizable keywords, originally so Vietnamese keywords can translate to C and C++.</p>
+                <span class="pointer" aria-hidden="true"></span>
+              </div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/PE-Grader-with-Pose-Estimation">
+              <div class="band-id"><p class="meta">Thesis · TypeScript</p><h3>Physical education grader</h3></div>
+              <div class="band-copy">
+                <p>A physical-education grading system using pose estimation, built with Angular, Node.js, MySQL, and TensorFlow.js. The repository calls it a thesis.</p>
+                <span class="pointer" aria-hidden="true"></span>
+              </div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/Evolutionary-Convolutional-Neural-Network">
+              <div class="band-id"><p class="meta">Research code</p><h3>Evolutionary convolutional neural network</h3></div>
+              <div class="band-copy"><p>An evolutionary convolutional neural network for the MNIST dataset.</p><span class="pointer" aria-hidden="true"></span></div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/system-design-topics">
+              <div class="band-id"><p class="meta">TypeScript</p><h3>System design topics</h3></div>
+              <div class="band-copy"><p>An interactive system-design workbook for practicing product-feature architecture.</p><span class="pointer" aria-hidden="true"></span></div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/EasyAccomod">
+              <div class="band-id"><p class="meta">TypeScript</p><h3>EasyAccomod</h3></div>
+              <div class="band-copy"><p>A web project for apartment renting. The repository uses this spelling.</p><span class="pointer" aria-hidden="true"></span></div>
+            </a>
+            <a class="band" href="https://github.com/vietanhrs/arduino-uno-projects">
+              <div class="band-id"><p class="meta">C++</p><h3>Arduino UNO projects</h3></div>
+              <div class="band-copy"><p>Projects with an Arduino UNO R3 and electronic components.</p><span class="pointer" aria-hidden="true"></span></div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-title" id="skills-title">Skills</h2>
+            <p class="section-kicker">Named on the résumé, the GitHub profile, or a public repository. No proficiency scores are published.</p>
+          </div>
+          <dl class="skills">
+            <div><dt>Languages on the résumé</dt><dd>TypeScript, JavaScript, Python, Go, SQL, HTML, CSS.</dd></div>
+            <div><dt>Interfaces</dt><dd>React, Angular, Vite, micro-frontends, responsive UI.</dd></div>
+            <div><dt>Services</dt><dd>Node.js, REST APIs, FastAPI, WebSocket, SQL, Docker, GitLab CI/CD, Git, Linux.</dd></div>
+            <div><dt>Also named publicly</dt><dd>Rust, Kotlin, Solidity, C++, GDScript, Godot, ROS, ROS 2, TensorFlow.js, system design.</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="section-intro">
+            <h2 class="section-title" id="contact-title">Contact</h2>
+            <p class="section-kicker">Email, phone, and public profiles.</p>
+          </div>
+          <a class="contact-lead" href="mailto:vietanhtran.uet@gmail.com">vietanhtran.uet@gmail.com</a>
+          <ul class="contact-list">
+            <li><a href="tel:+84988582914">+84 988 582 914<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a href="/Tran_Viet_Anh_CV___Fullstack_Software_Engineer.pdf">Résumé (PDF)<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a rel="me" href="https://github.com/vietanhrs">GitHub · vietanhrs<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a rel="me" href="https://www.linkedin.com/in/tva2710">LinkedIn · tva2710<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a rel="me" href="https://x.com/tr_vietanh">X · tr_vietanh<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a href="https://www.facebook.com/tv.anh2k/">Facebook<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a href="https://www.instagram.com/println_anh.tv/">Instagram<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a href="https://codeforces.com/profile/anhtv2710">Codeforces · anhtv2710<span class="pointer" aria-hidden="true"></span></a></li>
+            <li><a href="https://leetcode.com/u/vietanhtranuet/">LeetCode · vietanhtranuet<span class="pointer" aria-hidden="true"></span></a></li>
+          </ul>
+          <p class="contact-note">The public GitHub account is marked open to opportunities. Location on that profile: Hanoi, Vietnam. Short public bio: “Curiosity is the key.”</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>Viet Anh Tran · Hanoi</p>
+        <p><a href="#intro">Back to introduction</a></p>
+      </div>
+    </footer>
+    <script src="/js/nav.js" defer></script>
   </body>
 </html>
