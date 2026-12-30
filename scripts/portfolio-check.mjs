@@ -52,6 +52,8 @@ try {
     for (let i = 0; i < marks.length; i++) {
       const btn = buttons.nth(i);
       const track = btn.locator(".track");
+      assert.equal(await track.locator(".copy").count(), 8);
+      assert.equal(await track.locator('.copy[aria-hidden="true"]').count(), 7);
       const animated = motion && width >= 768;
       const css = await track.evaluate((el) => [
         getComputedStyle(el).animationName,
@@ -145,6 +147,9 @@ try {
       await page.getByRole("button", { name: "Next achievement" }).click();
     }
     assert.equal(await first.locator("h3").innerText(), "TOEIC");
+    await page.getByRole("button", { name: "Previous achievement" }).click();
+    assert.equal(await page.locator(".controls span").innerText(), "9 / 9");
+    await page.getByRole("button", { name: "Next achievement" }).click();
     await page.mouse.move(1, 1);
     await page.locator("#skills").evaluate((el) => el.scrollIntoView());
     await snap("skills");
@@ -157,6 +162,14 @@ try {
     await page.goto(base + "/#teko");
     await page.reload();
     await page.waitForSelector("#teko-detail");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "teko");
+    await page.locator("#teko-detail .close").click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), "teko");
+    await page.locator("#skills #robotics").click();
+    await page.locator("#skills #robotics-detail a[href='#robotics']").waitFor();
+    await page.locator("#skills #robotics-detail a[href='#evolutionary-research']").click();
+    await page.waitForSelector("#evolutionary-research-detail");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "evolutionary-research");
     assert.deepEqual(errors, []);
     await page.close();
     console.log(width, motion ? "default" : "reduced", "OK");
