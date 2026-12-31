@@ -20,15 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Check Rust application
+        run: |
+          cargo fmt --check
+          cargo test --locked
+          cargo check --locked --target wasm32-unknown-unknown
+
+      - uses: taiki-e/install-action@v2
         with:
-          node-version: 20
-          cache: npm
+          tool: trunk@0.21.14
 
-      - run: npm ci
-
-      # For a user site repo (vietanhrs.github.io), base should be "/"
-      - run: npm run build -- --base=/
+      - run: trunk build --release --locked
 
       - uses: actions/upload-pages-artifact@v3
         with:
